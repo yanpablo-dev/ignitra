@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/*
+ * Tema preto e prata. As escalas do Tailwind usadas nas telas (slate, white,
+ * tons de alerta) são redefinidas aqui para o modo escuro: "slate-50" vira a
+ * superfície mais escura, "slate-700" o texto claro, "white" o fundo dos cards.
+ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #f4f4f5;
+  --color-ink-2: #d4d4d8;
+  --color-white: #141416;
+
+  /* Prata: destaques, links e botões */
+  --color-brand-50: #1d1d20;
+  --color-brand-100: #2c2c31;
+  --color-brand-500: #c7cad1;
+  --color-brand-600: #d9dce2;
+  --color-brand-700: #eceef2;
+
+  --color-slate-50: #1a1a1d;
+  --color-slate-100: #222226;
+  --color-slate-200: #2c2c31;
+  --color-slate-300: #3a3a40;
+  --color-slate-400: #74747c;
+  --color-slate-500: #9d9da5;
+  --color-slate-600: #b9b9c0;
+  --color-slate-700: #d4d4d8;
+  --color-slate-800: #e4e4e7;
+
+  --color-emerald-50: #10231b;
+  --color-emerald-600: #4ade80;
+  --color-emerald-700: #86efac;
+  --color-red-50: #2a1416;
+  --color-red-200: #5b2326;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-amber-50: #29220f;
+  --color-amber-100: #3a3014;
+  --color-amber-200: #4d3f17;
+  --color-amber-300: #6b5a1f;
+  --color-amber-800: #fcd34d;
+  --color-rose-600: #fb7185;
+}
+
+body {
+  @apply bg-[#09090a] text-slate-700 antialiased;
+}
+
+@utility card {
+  @apply rounded-3xl border border-white/[0.07] bg-[linear-gradient(180deg,#16161a_0%,#111113_100%)];
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition disabled:opacity-50 cursor-pointer;
+}
+
+@utility btn-primary {
+  @apply btn bg-[linear-gradient(180deg,#f4f4f6_0%,#b9bcc4_100%)] text-[#0b0b0c] shadow-[inset_0_1px_0_rgba(255,255,255,.6)] hover:brightness-110;
+}
+
+@utility btn-ghost {
+  @apply btn border border-slate-300 bg-transparent text-slate-700 hover:bg-slate-100;
+}
+
+@utility btn-danger {
+  @apply btn text-red-600 hover:bg-red-50;
+}
+
+@utility input {
+  @apply w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm outline-none text-ink placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 [color-scheme:dark];
+}
+
+@utility label {
+  @apply mb-1 block text-xs font-medium text-slate-500;
+}
+
+@utility th {
+  @apply px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500;
+}
+
+@utility td {
+  @apply px-4 py-2.5 text-sm;
+}
+
+@utility badge {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium;
+}
+
+@utility btn-on-dark {
+  @apply btn bg-white/10 text-white ring-1 ring-white/15 hover:bg-white/20;
+}
+
+/* Modo privacidade: o botão de olho borra todos os valores em reais. */
+.privacy .sensitive {
+  filter: blur(9px);
+  user-select: none;
+  transition: filter 0.2s;
+}
+.sensitive {
+  transition: filter 0.2s;
+}
+
+/* Controle deslizante fino e claro; a parte preenchida vem de --p. */
+input[type="range"].range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-brand-500) var(--p, 0%), #2c2c31 var(--p, 0%));
+  cursor: pointer;
+}
+input[type="range"].range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #f4f4f6;
+  border: 2px solid var(--color-brand-500);
+  box-shadow: 0 1px 3px rgba(13, 27, 42, 0.15);
+}
+input[type="range"].range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #f4f4f6;
+  border: 2px solid var(--color-brand-500);
+}
+
+/* Texto em prata escovada para os números de destaque. */
+@utility text-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #c9ccd3 55%, #8e9199 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
