@@ -1,0 +1,57 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    name: Node ${{ matrix.node }} · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - name: Instalar dependências (gera o cliente Prisma)
+        run: npm ci
+      - name: Checagem de tipos
+        run: npm run typecheck
+      - name: Testes (Vitest)
+        run: npm test
+      - name: Build de produção
+        run: npm run build
+
+  postgres:
+    name: Migrações e seed no PostgreSQL 16
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: fintrack
+          POSTGRES_USER: fintrack
+          POSTGRES_PASSWORD: fintrack
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U fintrack" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://fintrack:fintrack@localhost:5432/fintrack
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Aplicar migrações
+        run: npm run db:migrate
+      - name: Carregar dados de demonstração
+        run: npm run db:seed
