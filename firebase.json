@@ -1,0 +1,17 @@
+{
+  "apphosting": {
+    "backendId": "ignitra",
+    "rootDir": "/",
+    "ignore": [
+      "node_modules",
+      ".git",
+      ".next",
+      ".data",
+      "runtime",
+      ".env",
+      ".env.*",
+      "firebase-debug.log",
+      "firebase-debug.*.log"
+    ]
+  }
+}

@@ -8,3 +8,6 @@ runtime/
 src/generated/
 next-env.d.ts
 *.tsbuildinfo
+.env.producao
+firebase-debug*.log
+.firebase/
