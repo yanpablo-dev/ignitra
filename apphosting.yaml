@@ -9,10 +9,10 @@ runConfig:
 
 env:
   - variable: DATABASE_URL # PostgreSQL no Neon, com ?sslmode=require
-    secret: fintrack-database-url
+    secret: ignitra-database-url
     availability: [RUNTIME]
   - variable: AUTH_SECRET
-    secret: fintrack-auth-secret
+    secret: ignitra-auth-secret
     availability: [RUNTIME]
   - variable: AUTH_TRUST_HOST
     value: "true"

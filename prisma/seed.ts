@@ -1,5 +1,5 @@
 /**
- * Dados de demonstração (fictícios): usuário demo@fintrack.local / demo1234,
+ * Dados de demonstração (fictícios): usuário demo@ignitra.local / demo1234,
  * 4 contas, 6 meses de lançamentos, orçamento e uma transferência de fatura por mês.
  * Rodar de novo apaga e recria só o usuário demo.
  */
@@ -11,7 +11,7 @@ import { createDefaults } from "../src/lib/defaults";
 import { currentMonthKey, shiftMonth } from "../src/lib/dates";
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
-const EMAIL = "demo@fintrack.local";
+const EMAIL = "demo@ignitra.local";
 
 // Gerador pseudoaleatório com semente: o demo sai igual toda vez.
 let seed = 42;

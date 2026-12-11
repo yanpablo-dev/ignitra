@@ -9,7 +9,7 @@ export function LoginForm() {
     <form action={action} className="space-y-4">
       <div>
         <label className="label" htmlFor="email">E-mail</label>
-        <input className="input" id="email" name="email" type="email" required autoComplete="email" defaultValue="demo@fintrack.local" />
+        <input className="input" id="email" name="email" type="email" required autoComplete="email" defaultValue="demo@ignitra.local" />
       </div>
       <div>
         <label className="label" htmlFor="password">Senha</label>

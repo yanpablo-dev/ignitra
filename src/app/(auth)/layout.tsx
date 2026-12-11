@@ -3,7 +3,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     <main className="grid min-h-screen lg:grid-cols-2">
       <section className="hidden flex-col justify-between border-r border-white/5 bg-[radial-gradient(ellipse_at_top_left,#26262b_0%,#09090a_60%)] p-12 text-ink lg:flex">
         <div className="flex items-center gap-3 text-lg font-semibold">
-          <img src="/icon.svg" alt="" className="h-9 w-9" /> FinTrack
+          <img src="/icon.svg" alt="" className="h-9 w-9" /> Ignitra
         </div>
         <div className="max-w-md space-y-4">
           <h1 className="text-silver text-4xl font-bold leading-tight">Seu dinheiro organizado, mês a mês.</h1>

@@ -1,5 +1,5 @@
 {
-  "name": "fintrack",
+  "name": "ignitra",
   "version": "1.0.0",
   "private": true,
   "description": "Controle financeiro pessoal: contas e cartões, lançamentos, categorias, orçamento mensal, gráficos e importação de extrato OFX/CSV com categorização automática por regras.",

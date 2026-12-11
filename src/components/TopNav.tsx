@@ -19,7 +19,7 @@ export function TopNav({ name, logout }: { name: string; logout: () => Promise<v
     <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#09090a]/80 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-lg font-bold tracking-tight text-ink">
-          <img src="/icon.svg" alt="" className="h-8 w-8" /> FinTrack
+          <img src="/icon.svg" alt="" className="h-8 w-8" /> Ignitra
         </Link>
         <nav className="flex flex-1 gap-1 overflow-x-auto">
           {items.map((it) => {

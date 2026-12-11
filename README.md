@@ -1,15 +1,15 @@
-# FinTrack
+# Ignitra
 
-[![Testes](https://github.com/yanpablo-dev/fintrack/actions/workflows/testes.yml/badge.svg)](https://github.com/yanpablo-dev/fintrack/actions/workflows/testes.yml)
+[![Testes](https://github.com/yanpablo-dev/ignitra/actions/workflows/testes.yml/badge.svg)](https://github.com/yanpablo-dev/ignitra/actions/workflows/testes.yml)
 
 Controle financeiro pessoal no estilo app de banco digital: contas e cartões, lançamentos, categorias, orçamento mensal, gráficos interativos e **importação de extrato OFX ou CSV com categorização automática por regras**.
 
 > Projeto de portfólio. Todos os dados de demonstração são fictícios.
-> Demonstração: `demo@fintrack.local` / `demo1234`
+> Demonstração: `demo@ignitra.local` / `demo1234`
 
 ## O problema
 
-Quem controla as finanças em planilha gasta mais tempo digitando lançamentos do que analisando. O FinTrack lê o extrato que o banco já exporta, reconhece o que já foi importado, sugere a categoria de cada lançamento pelas regras do usuário e mostra para onde o dinheiro está indo.
+Quem controla as finanças em planilha gasta mais tempo digitando lançamentos do que analisando. O Ignitra lê o extrato que o banco já exporta, reconhece o que já foi importado, sugere a categoria de cada lançamento pelas regras do usuário e mostra para onde o dinheiro está indo.
 
 ## O que faz
 
@@ -69,8 +69,8 @@ O CI roda tipos, testes e build no Ubuntu e no Windows (Node 20 e 22), e aplica 
 2. Aplique o schema e os dados de demonstração: `DATABASE_URL=... npm run db:migrate && npm run db:seed`.
 3. Grave os segredos usados pelo [`apphosting.yaml`](apphosting.yaml):
    ```bash
-   firebase apphosting:secrets:set fintrack-database-url
-   firebase apphosting:secrets:set fintrack-auth-secret
+   firebase apphosting:secrets:set ignitra-database-url
+   firebase apphosting:secrets:set ignitra-auth-secret
    ```
 4. Crie o backend no console do Firebase (App Hosting) ligado a este repositório. Cada envio para `main` publica uma nova versão.
 

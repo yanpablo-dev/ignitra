@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const KEY = "fintrack-privacy";
+const KEY = "ignitra-privacy";
 
 export function PrivacyToggle() {
   const [hidden, setHidden] = useState(false);

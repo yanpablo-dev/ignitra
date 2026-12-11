@@ -36,14 +36,14 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: fintrack
-          POSTGRES_USER: fintrack
-          POSTGRES_PASSWORD: fintrack
+          POSTGRES_DB: ignitra
+          POSTGRES_USER: ignitra
+          POSTGRES_PASSWORD: ignitra
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U fintrack" --health-interval 5s --health-retries 10
+          --health-cmd "pg_isready -U ignitra" --health-interval 5s --health-retries 10
     env:
-      DATABASE_URL: postgresql://fintrack:fintrack@localhost:5432/fintrack
+      DATABASE_URL: postgresql://ignitra:ignitra@localhost:5432/ignitra
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

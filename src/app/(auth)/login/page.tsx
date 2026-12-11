@@ -8,7 +8,7 @@ export default function LoginPage() {
     <div className="w-full max-w-sm space-y-6">
       <div>
         <h2 className="text-2xl font-bold text-ink">Entrar</h2>
-        <p className="text-sm text-slate-500">Demonstração: demo@fintrack.local / demo1234</p>
+        <p className="text-sm text-slate-500">Demonstração: demo@ignitra.local / demo1234</p>
       </div>
       <LoginForm />
       <p className="text-center text-sm text-slate-500">
