@@ -1,1 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f6"/><stop offset="1" stop-color="#9ea1a9"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#g)"/><path d="M9 21.5l5-5 3.5 3 6-7.5" stroke="#0b0b0c" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2a30"/>
+      <stop offset=".55" stop-color="#111113"/>
+      <stop offset="1" stop-color="#08080a"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".3" stop-color="#dcdee2"/>
+      <stop offset=".58" stop-color="#9ea2aa"/>
+      <stop offset=".78" stop-color="#eceef0"/>
+      <stop offset="1" stop-color="#868a92"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".62" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="cut">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M24 44 L30.5 37.5 L34.5 41.5 L41.5 34.5" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M35.5 33.2 H42.8 V40.5" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="16" fill="url(#tile)" stroke="url(#edge)"/>
+  <circle cx="32" cy="38" r="24" fill="url(#glow)"/>
+  <path mask="url(#cut)" fill="url(#silver)" d="
+    M33 7
+    C35.5 15 47.5 21 47.5 36.5
+    C47.5 46.5 40.5 55 32 55
+    C23.5 55 16.5 46.5 16.5 37
+    C16.5 29.5 20.5 24 24.5 19.5
+    C25 25 27 28.5 30.2 30
+    C29 22 30 13.5 33 7 Z"/>
+  <!-- reflexo na borda esquerda da chama -->
+  <path d="M21 31 C19 35 19 41 21.5 45.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

@@ -1,12 +1,11 @@
+import { Logo } from "@/components/Logo";
 import { SilverCard } from "@/components/SilverCard";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <main className="grid min-h-screen lg:grid-cols-2">
       <section className="hidden flex-col justify-between border-r border-white/5 bg-[radial-gradient(ellipse_at_top_left,#26262b_0%,#09090a_60%)] p-12 text-ink lg:flex">
-        <div className="flex items-center gap-3 text-lg font-semibold">
-          <img src="/icon.svg" alt="" className="h-9 w-9" /> Ignitra
-        </div>
+        <Logo size={40} />
         <div className="mx-auto w-full max-w-[520px] space-y-4">
           <div className="mb-12">
             <SilverCard />

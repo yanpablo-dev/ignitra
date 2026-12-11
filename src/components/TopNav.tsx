@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Logo } from "@/components/Logo";
 
 const items = [
   { href: "/", label: "Início" },
@@ -19,7 +20,7 @@ export function TopNav({ name, logout }: { name: string; logout: () => Promise<v
     <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#060607]/70 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-lg font-bold tracking-tight text-ink">
-          <img src="/icon.svg" alt="" className="h-8 w-8" /> Ignitra
+          <Logo size={32} />
         </Link>
         <nav className="flex flex-1 gap-1 overflow-x-auto rounded-full border border-white/[0.06] bg-white/[0.02] p-1">
           {items.map((it) => {

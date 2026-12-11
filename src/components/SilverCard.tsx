@@ -61,10 +61,7 @@ export function SilverCard() {
           {/* topo: marca e categoria */}
           <div className="flex items-start justify-between">
             <span className="flex items-center gap-2.5">
-              <svg viewBox="0 0 32 32" className="h-8 w-8 drop-shadow-sm" aria-hidden>
-                <rect width="32" height="32" rx="9" fill={INK} />
-                <path d="M9 21.5l5-5 3.5 3 6-7.5" stroke="#dfe1e5" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <img src="/mark-dark.svg" alt="" className="h-8 w-auto drop-shadow-[0_1px_0_rgba(255,255,255,.7)]" />
               <span className="text-xl font-bold tracking-tight" style={{ textShadow: ENGRAVED }}>Ignitra</span>
             </span>
             <span className="text-right">

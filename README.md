@@ -1,3 +1,5 @@
+<p align="center"><img src="public/icon.svg" alt="Ignitra" width="96" /></p>
+
 # Ignitra
 
 [![Testes](https://github.com/yanpablo-dev/ignitra/actions/workflows/testes.yml/badge.svg)](https://github.com/yanpablo-dev/ignitra/actions/workflows/testes.yml)
