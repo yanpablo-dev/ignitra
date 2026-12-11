@@ -1,0 +1,19 @@
+# Firebase App Hosting: build e execução do Next.js no Cloud Run.
+# Os segredos ficam no Cloud Secret Manager (firebase apphosting:secrets:set).
+runConfig:
+  minInstances: 0 # desliga quando ninguém usa: fica dentro da cota gratuita
+  maxInstances: 2
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  - variable: DATABASE_URL # PostgreSQL no Neon, com ?sslmode=require
+    secret: fintrack-database-url
+    availability: [RUNTIME]
+  - variable: AUTH_SECRET
+    secret: fintrack-auth-secret
+    availability: [RUNTIME]
+  - variable: AUTH_TRUST_HOST
+    value: "true"
+    availability: [RUNTIME]
