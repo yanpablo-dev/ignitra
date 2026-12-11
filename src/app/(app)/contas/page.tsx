@@ -49,7 +49,7 @@ export default async function AccountsPage() {
               <BankCard
                 account={a}
                 href={`/lancamentos?conta=${a.id}`}
-                footer={inv ? <p className="sensitive mt-1 text-[11px] text-slate-500">Fatura de {monthLabel(inv.month)}: {formatMoney(inv.cents)} · vence dia {a.dueDay}</p> : undefined}
+                footer={inv ? <p className="sensitive mt-1 text-[10px] text-[#4a4c52]">Fatura de {monthLabel(inv.month)}: {formatMoney(inv.cents)} · vence dia {a.dueDay}</p> : undefined}
               />
               <div className="mt-2 flex items-center justify-between px-2 text-sm">
                 <span className="text-slate-500">{ACCOUNT_TYPES[a.type]}</span>

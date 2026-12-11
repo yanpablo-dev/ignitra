@@ -16,19 +16,19 @@ export function TopNav({ name, logout }: { name: string; logout: () => Promise<v
   const path = usePathname();
   const initials = name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
   return (
-    <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#09090a]/80 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#060607]/70 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-lg font-bold tracking-tight text-ink">
           <img src="/icon.svg" alt="" className="h-8 w-8" /> Ignitra
         </Link>
-        <nav className="flex flex-1 gap-1 overflow-x-auto">
+        <nav className="flex flex-1 gap-1 overflow-x-auto rounded-full border border-white/[0.06] bg-white/[0.02] p-1">
           {items.map((it) => {
             const active = it.href === "/" ? path === "/" : path.startsWith(it.href);
             return (
               <Link
                 key={it.href}
                 href={it.href}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-sm transition ${active ? "bg-slate-100 font-semibold text-ink" : "text-slate-500 hover:bg-slate-50 hover:text-ink"}`}
+                className={`shrink-0 rounded-full px-4 py-1.5 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-slate-500 ${active ? "bg-[linear-gradient(180deg,#f4f4f6_0%,#b9bcc4_100%)] font-semibold text-[#0b0b0c] shadow-[inset_0_1px_0_rgba(255,255,255,.7),0_4px_14px_-6px_rgba(220,224,232,.5)]" : "text-slate-500 hover:bg-white/[0.05] hover:text-ink"}`}
               >
                 {it.label}
               </Link>

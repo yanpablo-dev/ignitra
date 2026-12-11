@@ -9,6 +9,10 @@ import { formatDate, monthLabel } from "@/lib/dates";
 
 export const TOOLTIP = { background: "#141416", border: "1px solid #2c2c31", borderRadius: 12, color: "#f4f4f5" };
 
+/** Tons de prata, do mais claro ao mais escuro: a rosca segue o tema em vez das cores das categorias. */
+const SILVER = ["#f4f5f7", "#d6d8dd", "#b8bbc2", "#9a9ea6", "#7f838b", "#666a72", "#51545b", "#404248", "#323438"];
+const shade = (i: number) => SILVER[Math.min(i, SILVER.length - 1)];
+
 const short = (cents: number) => {
   const v = cents / 100;
   return v >= 1000 ? `R$ ${(v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil` : `R$ ${v.toFixed(0)}`;
@@ -42,8 +46,8 @@ export function CategoryExplorer({ data, transactions, month }: { data: Slice[];
               cursor="pointer"
               onClick={(_, i) => toggle(data[i].categoryId)}
             >
-              {data.map((d) => (
-                <Cell key={d.name} fill={d.color} opacity={current && current.categoryId !== d.categoryId ? 0.25 : 1} />
+              {data.map((d, i) => (
+                <Cell key={d.name} fill={shade(i)} opacity={current && current.categoryId !== d.categoryId ? 0.2 : 1} />
               ))}
             </Pie>
           </PieChart>
@@ -79,11 +83,11 @@ export function CategoryExplorer({ data, transactions, month }: { data: Slice[];
         </div>
       ) : (
         <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
-          {data.map((d) => (
+          {data.map((d, i) => (
             <li key={d.name}>
               <button type="button" onClick={() => toggle(d.categoryId)} className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1 text-left hover:bg-slate-50">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: d.color }} />
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-white/10" style={{ background: shade(i) }} />
                   <span className="truncate">{d.name}</span>
                 </span>
                 <span className="tabular-nums text-slate-400">{Math.round((d.value / total) * 100)}%</span>
@@ -113,10 +117,20 @@ export function IncomeExpenseBars({ data, selected }: { data: { month: string; i
           <YAxis tickFormatter={short} tickLine={false} axisLine={false} fontSize={11} width={80} />
           <Tooltip formatter={(v) => formatMoney(Number(v))} cursor={{ fill: "#1c1c20", radius: 8 }} contentStyle={TOOLTIP} />
           <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
-          <Bar dataKey="income" name="Entradas" fill="#e4e6ea" radius={[6, 6, 0, 0]} cursor="pointer" onClick={go}>
+          <defs>
+            <linearGradient id="gIn" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#f6f7f9" />
+              <stop offset="100%" stopColor="#9a9ea6" />
+            </linearGradient>
+            <linearGradient id="gOut" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#5c5f67" />
+              <stop offset="100%" stopColor="#2a2c30" />
+            </linearGradient>
+          </defs>
+          <Bar dataKey="income" name="Entradas" fill="url(#gIn)" radius={[6, 6, 0, 0]} cursor="pointer" onClick={go}>
             {data.map((d) => <Cell key={d.month} opacity={!selected || d.month === selected ? 1 : 0.35} />)}
           </Bar>
-          <Bar dataKey="expense" name="Saídas" fill="#5c5e66" radius={[6, 6, 0, 0]} cursor="pointer" onClick={go}>
+          <Bar dataKey="expense" name="Saídas" fill="url(#gOut)" radius={[6, 6, 0, 0]} cursor="pointer" onClick={go}>
             {data.map((d) => <Cell key={d.month} opacity={!selected || d.month === selected ? 1 : 0.35} />)}
           </Bar>
         </BarChart>

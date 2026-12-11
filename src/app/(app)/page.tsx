@@ -72,23 +72,37 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
 
   return (
     <>
-      {/* Cabeçalho: saldo grande e atalhos */}
-      <section className="mb-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+      {/* Cabeçalho: saldo grande, resumo do mês e atalhos */}
+      <section className="relative mb-10 overflow-hidden rounded-[2rem] border border-white/[0.08] bg-[linear-gradient(135deg,rgba(255,255,255,.06)_0%,rgba(255,255,255,.015)_45%,rgba(255,255,255,.04)_100%)] p-8 shadow-[inset_0_1px_0_rgba(255,255,255,.08)] sm:p-10">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(220,224,232,.18),transparent_65%)]" />
+        <div className="pointer-events-none absolute -bottom-32 left-1/3 h-64 w-96 rounded-full bg-[radial-gradient(circle,rgba(160,166,178,.10),transparent_65%)]" />
+        <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div>
-            <p className="text-slate-500">Olá, {user.name.split(" ")[0]} 👋</p>
-            <p className="mt-4 flex items-center gap-3 text-sm text-slate-500">Saldo disponível nas contas <PrivacyToggle /></p>
-            <p className="text-silver text-5xl font-bold tracking-tight tabular-nums">
+            <p className="text-sm text-slate-500">Olá, {user.name.split(" ")[0]}</p>
+            <p className="mt-5 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-slate-500">
+              Saldo disponível <PrivacyToggle />
+            </p>
+            <p className="text-silver mt-1 text-6xl font-bold tracking-tight tabular-nums">
               <Money cents={cash} />
             </p>
+            <div className="mt-5 flex flex-wrap gap-2 text-xs">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="text-slate-500">Entradas</span> <Money cents={sums.income} className="font-semibold text-ink" />
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
+                <span className="text-slate-500">Saídas</span> <Money cents={sums.expense} className="font-semibold text-ink" />
+              </span>
+            </div>
           </div>
           <MonthPicker month={month} />
         </div>
-        <div className="mt-8 flex gap-3 overflow-x-auto pb-1">
+        <div className="relative mt-8 flex gap-3 overflow-x-auto">
           {actions.map((a) => (
-            <Link key={a.label} href={a.href} className="group flex w-28 shrink-0 flex-col items-center gap-2 text-center text-xs text-slate-600">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-slate-50 text-ink ring-1 ring-white/10 transition group-hover:ring-white/30 group-hover:bg-slate-100">
-                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d={a.icon} /></svg>
+            <Link key={a.label} href={a.href} className="group flex shrink-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] py-2.5 pl-2.5 pr-5 text-sm text-slate-600 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-ink">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[linear-gradient(180deg,#f4f4f6_0%,#a9adb5_100%)] text-[#0b0b0c] shadow-[inset_0_1px_0_rgba(255,255,255,.7)] transition group-hover:scale-105">
+                <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d={a.icon} /></svg>
               </span>
               {a.label}
             </Link>
@@ -97,7 +111,11 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
       </section>
 
       {/* Contas como cartões de banco */}
-      <section className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-4 flex items-baseline justify-between">
+        <h2 className="text-lg font-bold text-ink">Minhas contas</h2>
+        <Link href="/contas" className="text-sm font-semibold text-brand-600 hover:underline">Gerenciar</Link>
+      </div>
+      <section className="mb-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {accounts.slice(0, 4).map((a) => (
           <BankCard key={a.id} account={a} href={`/lancamentos?conta=${a.id}`} />
         ))}
