@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+
+  accounts     FinancialAccount[]
+  categories   Category[]
+  transactions Transaction[]
+  budgets      Budget[]
+  rules        CategoryRule[]
+  imports      ImportBatch[]
+}
+
+enum AccountType {
+  CHECKING
+  SAVINGS
+  CREDIT_CARD
+  CASH
+  INVESTMENT
+}
+
+/// Conta bancária, carteira ou cartão de crédito.
+model FinancialAccount {
+  id                  String      @id @default(cuid())
+  userId              String
+  name                String
+  institution         String?
+  type                AccountType
+  initialBalanceCents Int         @default(0)
+  /// Só para cartão: limite, dia de fechamento e de vencimento da fatura.
+  creditLimitCents    Int?
+  closingDay          Int?
+  dueDay              Int?
+  color               String      @default("#6366f1")
+  archived            Boolean     @default(false)
+  createdAt           DateTime    @default(now())
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+  imports      ImportBatch[]
+
+  @@index([userId])
+}
+
+enum CategoryKind {
+  INCOME
+  EXPENSE
+}
+
+model Category {
+  id     String       @id @default(cuid())
+  userId String
+  name   String
+  kind   CategoryKind
+  color  String       @default("#94a3b8")
+
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+  budgets      Budget[]
+  rules        CategoryRule[]
+
+  @@unique([userId, name, kind])
+}
+
+/// Valor com sinal, em centavos: positivo = entrada, negativo = saída.
+model Transaction {
+  id          String   @id @default(cuid())
+  userId      String
+  accountId   String
+  categoryId  String?
+  date        DateTime @db.Date
+  description String
+  amountCents Int
+  notes       String?
+  /// Identificador do banco no OFX (FITID), usado para não importar duas vezes.
+  fitId       String?
+  importId    String?
+  /// Mesmo valor nas duas pernas de uma transferência entre contas (ex.: pagar a fatura).
+  /// Transferências não contam como receita nem despesa.
+  transferId  String?
+  createdAt   DateTime @default(now())
+
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  account  FinancialAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  category Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  import   ImportBatch?     @relation(fields: [importId], references: [id], onDelete: SetNull)
+
+  @@index([userId, date])
+  @@index([accountId, fitId])
+  @@index([transferId])
+}
+
+/// Orçamento de uma categoria de despesa em um mês ("2026-12").
+model Budget {
+  id          String @id @default(cuid())
+  userId      String
+  categoryId  String
+  month       String
+  amountCents Int
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, categoryId, month])
+}
+
+enum MatchType {
+  CONTAINS
+  STARTS_WITH
+  EQUALS
+  REGEX
+}
+
+/// Regra de categorização automática aplicada na importação de extratos.
+model CategoryRule {
+  id         String    @id @default(cuid())
+  userId     String
+  pattern    String
+  matchType  MatchType @default(CONTAINS)
+  categoryId String
+  priority   Int       @default(0)
+  createdAt  DateTime  @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model ImportBatch {
+  id        String   @id @default(cuid())
+  userId    String
+  accountId String
+  fileName  String
+  format    String
+  imported  Int
+  skipped   Int
+  createdAt DateTime @default(now())
+
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  account      FinancialAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+}
