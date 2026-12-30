@@ -31,6 +31,12 @@ Quem controla as finanças em planilha gasta mais tempo digitando lançamentos d
   - gráfico de 6 meses em que cada barra leva ao mês;
   - simulador **"E se eu economizar?"**: cortes por categoria e projeção de 12 meses até uma meta.
 
+## Telas
+
+![Painel com saldo e contas](docs/tela-1.jpg)
+![Simulador "E se eu economizar?"](docs/tela-2.jpg)
+![Importação de extrato com categoria sugerida](docs/tela-3.jpg)
+
 ## Tecnologias
 
 - **Next.js 16** (App Router, Server Components e Server Actions) e **TypeScript** strict
@@ -95,6 +101,8 @@ tests/               testes do Vitest
 ## Autor
 
 **Yan Pablo**: [GitHub](https://github.com/yanpablo-dev) · [LinkedIn](https://www.linkedin.com/in/yanpablo-dev)
+
+Projeto criado em parceria com **Guilherme Alfeu**.
 
 ## Licença
 
